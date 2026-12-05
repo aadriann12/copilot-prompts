@@ -1,14 +1,16 @@
-# Colección de Postman para cambios en staging
+# Colección de Postman para el próximo commit
 
-Genera una colección de Postman importable para comprobar el comportamiento, los permisos y las posibles regresiones de los cambios en staging.
+Genera una colección de Postman importable para comprobar el comportamiento, los permisos y las posibles regresiones de los cambios preparados para el próximo commit.
 
 ## Prompt
 
-Genera una colección de Postman v2.1 en formato JSON para probar exhaustivamente las funcionalidades afectadas por los cambios actualmente en staging (git diff --cached), con el objetivo de detectar fallos lógicos, funcionales y de seguridad.
+Genera una colección de Postman v2.1 en formato JSON para probar las funcionalidades afectadas por los cambios preparados con `git add` para el próximo commit y detectar fallos lógicos, funcionales y de seguridad.
 
 Antes de comenzar, pregúntame la URL base del proyecto.
 
-Analiza los cambios staged y todo el código relacionado necesario para comprender los endpoints, controladores, servicios, modelos, validaciones, permisos y reglas de negocio. Respeta las convenciones del proyecto y verifica que las rutas, parámetros, cuerpos de petición y formatos de respuesta existen realmente.
+Usa `git diff --cached` para identificar los cambios preparados. Si un archivo también tiene cambios sin preparar, consulta la versión del índice con `git show :ruta/del/archivo` para verificar el contenido que entrará en el commit.
+
+Analiza esos cambios y todo el código relacionado necesario para comprender los endpoints, controladores, servicios, modelos, validaciones, permisos y reglas de negocio. Respeta las convenciones del proyecto y verifica que las rutas, parámetros, cuerpos de petición y formatos de respuesta existen realmente.
 
 La colección debe incluir:
 
