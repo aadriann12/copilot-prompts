@@ -15,6 +15,7 @@ Analiza esos cambios y todo el código relacionado necesario para comprender los
 La colección debe incluir:
 
 * Variables de colección: baseUrl, adminToken y, si procede, userToken para usuarios con permisos inferiores. Deja los tokens vacíos para que pueda introducirlos manualmente.
+* Si al ejecutar la colección falta el token que requiere una petición, omítela y señálala como pendiente indicando la variable que falta. Cuenta como superadas solo las pruebas ejecutadas con éxito. Las pruebas anónimas deben usar autenticación desactivada y ejecutarse igualmente.
 * Pruebas de todas las funcionalidades afectadas.
 * Casos positivos, negativos y casos límite.
 * Pruebas con distintos roles, sin autenticación y con permisos insuficientes.

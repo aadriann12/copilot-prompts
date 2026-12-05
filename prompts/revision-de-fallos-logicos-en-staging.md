@@ -4,7 +4,7 @@ Detecta posibles fallos lógicos y regresiones en los cambios preparados para el
 
 ## Prompt
 
-Analiza los cambios actualmente en staging (git diff --cached) para detectar posibles fallos lógicos y funcionales.
+Revisa `git diff --cached` para detectar fallos lógicos y funcionales en los cambios preparados para el próximo commit. Si un archivo también tiene cambios sin preparar, usa `git show :ruta/del/archivo` para leer y citar la versión del índice.
 
 Revisa el código relacionado y amplía el contexto únicamente cuando sea necesario para comprender la lógica de negocio, el flujo de ejecución y las dependencias afectadas. Utiliza implementaciones similares del proyecto como referencia.
 
