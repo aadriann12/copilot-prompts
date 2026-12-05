@@ -1,2 +1,20 @@
 # copilot-prompts
 Prompts reutilizables para GitHub Copilot en Visual Studio, adaptados al proyecto abierto y a los cambios locales relevantes.
+
+## Prompts
+
+Copia el bloque del prompt en Copilot y sustituye los campos entre corchetes cuando aparezcan.
+
+- [Revisión de fallos lógicos](prompts/revision-de-fallos-logicos-en-staging.md)
+- [Colección de Postman para el próximo commit](prompts/coleccion-postman-para-cambios-en-staging.md)
+- [Convertir un ticket en un plan técnico](prompts/ticket-a-plan-tecnico.md)
+- [Comprobar el próximo commit contra el ticket](prompts/comparar-ticket-con-proximo-commit.md)
+- [Diagnosticar un error](prompts/diagnosticar-error.md)
+- [Crear o ampliar un endpoint](prompts/implementar-endpoint.md)
+- [Crear un test de regresión](prompts/crear-test-de-regresion.md)
+- [Explicar el recorrido de una petición](prompts/explicar-recorrido-peticion.md)
+- [Medir el impacto de cambiar un campo o una respuesta](prompts/impacto-cambio-contrato-api.md)
+- [Preparar SQL para ejecución manual](prompts/preparar-sql-manual.md)
+- [Revisar un comando o una tarea programada](prompts/revisar-tarea-programada.md)
+- [Resolver un comentario de revisión](prompts/resolver-comentario-revision.md)
+- [Hacer un plan para cualquier tarea](prompts/planificar-cualquier-tarea.md)
