@@ -21,3 +21,4 @@ Copia el bloque del prompt en Copilot y sustituye los campos entre corchetes cua
 - [Diagnosticar un campo que falta o sobra en el JSON](prompts/diagnosticar-campo-json-api-platform.md)
 - [Revisar qué registros puede ver cada usuario](prompts/revisar-visibilidad-coleccion-api-platform.md)
 - [Añadir lógica a una operación con un Processor](prompts/anadir-logica-processor-api-platform.md)
+- [Bloque final para cualquier prompt](prompts/bloque-final.md)

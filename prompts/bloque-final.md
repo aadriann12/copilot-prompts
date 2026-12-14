@@ -1,0 +1,13 @@
+# Bloque final para cualquier prompt
+
+Pega este bloque al final de tu petición en Copilot.
+
+## Prompt
+
+```text
+Da prioridad a las instrucciones anteriores y limítate a lo pedido.
+Sigue los patrones del proyecto. Si falta información, no la inventes.
+Si solo te pido revisar, no edites archivos. Si te pido cambios, haz solo los necesarios.
+Si puedes, comprueba el resultado con un ejemplo o una prueba relevante.
+Resume lo que detectaste o cambiaste e indica qué quedó sin verificar.
+```
