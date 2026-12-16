@@ -1,6 +1,10 @@
 # copilot-prompts
 Prompts reutilizables para GitHub Copilot en Visual Studio, adaptados al proyecto abierto y a los cambios locales relevantes.
 
+## Instrucciones generales
+
+Para usar estas preferencias en todos tus proyectos de Visual Studio, guarda [copilot-instructions.md](copilot-instructions.md) en `%USERPROFILE%`. Si el archivo ya existe, integra las reglas que quieras conservar.
+
 ## Prompts
 
 Copia el bloque del prompt en Copilot y sustituye los campos entre corchetes cuando aparezcan.
