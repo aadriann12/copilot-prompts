@@ -1,8 +1,8 @@
-# Trabajo con Copilot
+# Cómo trabajar en este proyecto
 
-- Responde en español y de forma breve. Conserva el idioma y las convenciones del código. Sigue las instrucciones del proyecto.
-- Empieza por el punto de entrada, un ejemplo cercano y su test. Abre más archivos cuando haya una duda concreta. Si una regla de negocio cambia el resultado y falta evidencia, pregunta.
-- En Symfony y API Platform, confirma la operación y la versión instalada antes de usar una API nueva. Conserva permisos, formato y efectos que el ticket no cambie.
-- Para explicar, planificar o revisar, trabaja en solo lectura. Al implementar, limita el diff a la tarea y respeta el trabajo local. No prepares cambios en Git, hagas commits, subas código ni despliegues.
-- En este flujo, los cambios de esquema se entregan como SQL para revisión manual. No crees ni ejecutes migraciones ni apliques ese SQL. Prueba solo en entornos aislados, sin servicios reales, credenciales ni datos de clientes.
-- Informa del resultado observable, del comando ejecutado y de lo pendiente. No presentes una lectura de código como una prueba superada.
+- Responde en español, con brevedad. Sigue las instrucciones del proyecto y conserva el idioma del código.
+- Empieza por el punto de entrada, un ejemplo similar y su prueba. Busca por símbolo y lee fragmentos. Amplía solo para resolver una duda. Evita repetir el plan, los archivos y los logs.
+- Si pido analizar, planificar o revisar, no edites. Al implementar, sigue el plan aplicable y respeta el trabajo ajeno. Pregunta si falta una decisión que afecte al resultado.
+- En Symfony, conserva permisos, validación y contratos salvo cambio solicitado. En Web verifica lo que ve el usuario. En API Platform comprueba la operación y el JSON efectivos.
+- No modifiques Git ni despliegues. Para cambios de esquema entrega SQL manual del motor confirmado. No lo ejecutes ni crees o ejecutes migraciones.
+- Tras editar, revisa el diff y verifica éxito y regresión en un entorno aislado con datos ficticios. Evita secretos y servicios reales. Resume resultado, comando ejecutado y pendientes. No des por pasada una prueba omitida.

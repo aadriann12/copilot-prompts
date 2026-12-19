@@ -1,6 +1,16 @@
-# Copilot para Symfony y API Platform
+# Copilot para Symfony Web y API Platform
 
-**¿Qué estás haciendo ahora?** Elige una fila. Escribe `/api-` en el chat de Copilot de VS Code y completa la petición en una frase. Puedes empezar directamente por cualquiera de los cinco comandos.
+| Qué necesitas | Dónde empezar |
+| --- | --- |
+| Symfony Web con Twig o formularios | [Cuatro comandos de Symfony Web](symfony-web/README.md) · `/web-plan`, `/web-cambio`, `/web-bug`, `/web-revisar` |
+| Una operación de API Platform | [Cinco comandos de API](#api-platform) |
+| Escribir tu propia petición | [Bloque final para copiar y pegar debajo](prompts/bloque-final.md) |
+| Guardar las reglas una sola vez | [instructions.md](instructions.md) · [Instalación](#instalar-una-vez-en-vs-code) |
+| Ahorrar créditos y depurar mejor | [10 trucos para Copilot en VS Code](guias/trucos-vscode.md) |
+
+## API Platform
+
+Escribe `/api-` en el chat de Copilot y completa la petición en una frase.
 
 | Estoy… | Comando | Ejemplo con una API ficticia |
 | --- | --- | --- |
@@ -14,17 +24,24 @@
 
 ## Instalar una vez en VS Code
 
-1. [Descarga el ZIP](https://github.com/aadriann12/copilot-prompts/archive/refs/heads/main.zip) y descomprímelo. Dentro de `.github/skills/` están las cinco carpetas `api-*`. Si no ves `.github`, muestra los archivos ocultos.
-2. Para uso personal, copia **las cinco carpetas completas** en `~/.copilot/skills/` (Windows, `%USERPROFILE%\.copilot\skills\`). Crea la carpeta si falta. Debe quedar, por ejemplo, `~/.copilot/skills/api-bug/SKILL.md`. Revisa cualquier copia anterior antes de reemplazarla.
-3. Abre **el backend** en VS Code. Inicia un chat nuevo con el agente **Copilot**, escribe `/api-` y selecciona un comando. Para comprobar la instalación sin editar, prueba `/api-cambio solo plan` seguido de una tarea real.
+1. [Descarga el ZIP](https://github.com/aadriann12/copilot-prompts/archive/refs/heads/main.zip) y descomprímelo. En `symfony-web/` están las cuatro carpetas `web-*`. En `.github/skills/` están las cinco `api-*`. Si no ves `.github`, muestra los archivos ocultos.
+2. Copia las carpetas de los comandos que quieras directamente en `~/.copilot/skills/` (Windows, `%USERPROFILE%\.copilot\skills\`). Crea la carpeta si falta. Debe quedar, por ejemplo, `~/.copilot/skills/web-plan/SKILL.md`. Conserva cualquier personalización que ya tengas.
+3. Abre **tu proyecto** en VS Code. Inicia un chat nuevo con el agente **Copilot**, escribe `/web-` o `/api-` y selecciona un comando. Para comprobar la instalación sin editar, prueba `/web-cambio solo plan` seguido de una tarea real.
 
-Estas *skills* se invocan manualmente. El modelo se elige en el chat. Las [instrucciones generales](.github/copilot-instructions.md) son opcionales. En una sesión de Copilot puedes integrar las preferencias que quieras en `~/.copilot/copilot-instructions.md`. La regla de SQL manual es específica de este flujo. Para compartir la configuración con el equipo, acordad qué integrar en `.github/skills/` y `.github/copilot-instructions.md` del proyecto. Conservad las instrucciones existentes.
+Estas *skills* se invocan manualmente. El modelo se elige en el chat.
+
+**Instrucciones opcionales.** [instructions.md](instructions.md) es la copia para leer o descargar. Copilot reconoce el nombre `copilot-instructions.md`. Integra las reglas que te interesen en **una** ubicación, conservando las existentes.
+
+- Para tu usuario con el agente Copilot, usa `~/.copilot/copilot-instructions.md`. Incluye la regla de SQL manual solo donde corresponda.
+- Para el equipo, acordad qué integrar en [`.github/copilot-instructions.md`](.github/copilot-instructions.md) del proyecto. La copia de este repositorio contiene el mismo texto que `instructions.md`.
+
+Si ya usas las instrucciones, evita repetir el bloque final. Para una petición libre en un equipo sin configurar, escribe tu tarea y pega el [bloque final](prompts/bloque-final.md) debajo.
 
 **¿No aparecen?** Busca `Chat: Open Customizations` → `Skills`, comprueba el nombre de la carpeta y la sesión activa. En versiones o equipos sin soporte, abre el enlace del comando, copia el texto debajo de la cabecera YAML y añade tu frase. [Formatos y ubicaciones en VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [Instrucciones personales y del proyecto](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference).
 
 ## Qué diff se revisa
 
-Se aplica a `/api-probar`, `/api-postman` y `/api-revisar`. Si has adjuntado un diff, úsalo tal cual. Un argumento de alcance explícito tiene prioridad.
+Se aplica a `/api-probar`, `/api-postman`, `/api-revisar` y `/web-revisar`. Un argumento de alcance explícito tiene prioridad sobre el diff adjunto.
 
 | Qué quieres incluir | Ejemplo | Fuente |
 | --- | --- | --- |
