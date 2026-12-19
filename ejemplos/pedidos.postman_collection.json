@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Ejemplo · Visibilidad del detalle de un pedido",
+    "description": "API ficticia de pruebas. Tres lecturas del mismo pedido. El propietario debe ver urgente=false, otro cliente recibe 404 y un usuario anónimo recibe 401. Variables vacías por defecto. Usa solo credenciales de prueba en un entorno autorizado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenPropietario",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenOtro",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Propietario · puede leer el pedido",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenPropietario}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pedidos/{{pedidoId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const requeridas = [\"baseUrl\",\"pedidoId\",\"tokenPropietario\"];",
+              "const faltan = requeridas.filter(k => !String(pm.variables.get(k) ?? \"\").trim());",
+              "if (faltan.length) {",
+              "  console.warn(\"Pendiente. Faltan \" + faltan.join(\", \"));",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Es el pedido solicitado\", () => {",
+              "  pm.expect(String(pm.response.json().id)).to.eql(String(pm.variables.get(\"pedidoId\")));",
+              "});",
+              "pm.test(\"Urgente es el booleano false\", () => {",
+              "  pm.expect(pm.response.json().urgente).to.eql(false);",
+              "});",
+              "pm.test(\"La nota interna no se expone\", () => {",
+              "  pm.expect(pm.response.json()).not.to.have.property(\"notaInterna\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Otro cliente · no recibe el pedido",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenOtro}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pedidos/{{pedidoId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const requeridas = [\"baseUrl\",\"pedidoId\",\"tokenOtro\"];",
+              "const faltan = requeridas.filter(k => !String(pm.variables.get(k) ?? \"\").trim());",
+              "if (faltan.length) {",
+              "  console.warn(\"Pendiente. Faltan \" + faltan.join(\", \"));",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"El error no incluye campos privados del pedido\", () => {",
+              "  pm.expect(pm.response.text()).not.to.match(/\"(?:urgente|notaInterna)\"\\s*:/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anónimo · necesita autenticarse",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pedidos/{{pedidoId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const requeridas = [\"baseUrl\",\"pedidoId\"];",
+              "const faltan = requeridas.filter(k => !String(pm.variables.get(k) ?? \"\").trim());",
+              "if (faltan.length) {",
+              "  console.warn(\"Pendiente. Faltan \" + faltan.join(\", \"));",
+              "  pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"El error no incluye campos privados del pedido\", () => {",
+              "  pm.expect(pm.response.text()).not.to.match(/\"(?:urgente|notaInterna)\"\\s*:/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
