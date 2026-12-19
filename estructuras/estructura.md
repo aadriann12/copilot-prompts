@@ -1,4 +1,4 @@
-# Plantilla para Haiku en GitHub Copilot
+# Estructura de un prompt para GitHub Copilot
 
 Elige el comando en el chat, completa los apartados útiles y elimina el resto.
 
